@@ -110,6 +110,10 @@ jobs:
         with:
           path: ~/.minecraft
           key: hmc-v2-${{ runner.os }}-${{ matrix.mc }}-${{ matrix.loader }}-${{ steps.loader.outputs.version }}
+      - name: 'Update apt package index'
+        # mc-runtime-test 5.0.0 runs apt-get install on the image's stale index (404s). Remove once a release includes headlesshq/mc-runtime-test#180.
+        if: matrix.env == 'client' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
+        run: sudo DEBIAN_FRONTEND=noninteractive apt-get update -y
       - name: 'Test in runtime client'
         # Forge on 26.x hangs waiting for the player to load.
         if: matrix.env == 'client' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
