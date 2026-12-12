@@ -146,7 +146,7 @@
       "matchManagers": ["maven"],
       "matchPackageNames": ["mcjty.theoneprobe:theoneprobe"],
       "matchFileNames": ["modpacks/**/26.1*/**/pom.xml"],
-      "allowedVersions": "/^26\\.1\\./"
+      "allowedVersions": "/^26\\.1(\\.\\d+)?_neo-/"
     },
     {
       "matchManagers": ["maven"],
