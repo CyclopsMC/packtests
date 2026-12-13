@@ -130,12 +130,11 @@
       <version>1.21.1-1.4.1</version>
     </dependency>-->
 
-    <!-- TODO: 26.4.1+neoforge exists, but its CurseForge file id still has to be filled in
     <dependency>
       <groupId>curse.maven</groupId>
       <artifactId>jade-324717</artifactId>
-      <version>8892782</version>
-    </dependency>-->
+      <version>10154219</version>
+    </dependency>
 
     <!--><dependency>
       <groupId>com.refinedmods.refinedstorage</groupId>
