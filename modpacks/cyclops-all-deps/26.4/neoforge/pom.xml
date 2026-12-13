@@ -15,7 +15,7 @@
     <dependency>
       <groupId>org.cyclops.cyclopscore</groupId>
       <artifactId>cyclopscore-26.4-neoforge</artifactId>
-      <version>1.30.0-1277</version>
+      <version>1.30.0-1290</version>
     </dependency>
 
     <dependency>
@@ -69,7 +69,7 @@
     <dependency>
       <groupId>org.cyclops.integrateddynamics</groupId>
       <artifactId>integrateddynamics-26.4-neoforge</artifactId>
-      <version>1.33.4-2480</version>
+      <version>1.33.4-2490</version>
     </dependency>
     
     <!-- Integrated Dynamics deps: start -->
@@ -153,13 +153,13 @@
     <dependency>
       <groupId>org.cyclops.integratedcrafting</groupId>
       <artifactId>integratedcrafting-26.4-neoforge</artifactId>
-      <version>1.4.7-911</version>
+      <version>1.4.7-917</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedterminals</groupId>
       <artifactId>integratedterminals-26.4-neoforge</artifactId>
-      <version>1.7.0-1145</version>
+      <version>1.7.0-1157</version>
     </dependency>
     
     <!-- Integrated Terminals deps: start -->
@@ -214,7 +214,7 @@
     <dependency>
       <groupId>org.cyclops.evilcraft</groupId>
       <artifactId>evilcraft-26.4-neoforge</artifactId>
-      <version>1.2.98-1264</version>
+      <version>1.2.98-1272</version>
     </dependency>
     
     <!-- Evilcraft deps: start -->
