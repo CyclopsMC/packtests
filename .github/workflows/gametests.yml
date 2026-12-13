@@ -47,7 +47,7 @@ jobs:
             fabric-gametest-api: 4.0.13+00a1fba64c # https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/
           - mc: 26.4
             loader: fabric
-            fabric-api: 0.169.3+26.4 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
+            fabric-api: 0.169.3 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
             fabric-gametest-api: 4.0.53+24b2efa972 # https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/
         exclude:
           - modpack: cyclops-id # ID does not exist for Forge
