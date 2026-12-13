@@ -15,13 +15,13 @@
     <dependency>
       <groupId>org.cyclops.cyclopscore</groupId>
       <artifactId>cyclopscore-26.3-neoforge</artifactId>
-      <version>1.30.0-1258</version>
+      <version>1.30.0-1260</version>
     </dependency>
 
     <dependency>
       <groupId>org.cyclops.commoncapabilities</groupId>
       <artifactId>commoncapabilities-26.3-neoforge</artifactId>
-      <version>2.11.8-402</version>
+      <version>2.11.8-404</version>
     </dependency>
     
     <dependency>
@@ -33,37 +33,37 @@
     <dependency>
       <groupId>org.cyclops.integratedtunnels</groupId>
       <artifactId>integratedtunnels-26.3-neoforge</artifactId>
-      <version>1.9.6-832</version>
+      <version>1.9.6-836</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedcrafting</groupId>
       <artifactId>integratedcrafting-26.3-neoforge</artifactId>
-      <version>1.4.7-898</version>
+      <version>1.4.7-900</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedterminals</groupId>
       <artifactId>integratedterminals-26.3-neoforge</artifactId>
-      <version>1.7.0-1124</version>
+      <version>1.7.0-1126</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedscripting</groupId>
       <artifactId>integratedscripting-26.3-neoforge</artifactId>
-      <version>1.0.22-744</version>
+      <version>1.0.22-746</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedrest</groupId>
       <artifactId>integratedrest-26.3-neoforge</artifactId>
-      <version>1.1.15-221</version>
+      <version>1.1.15-224</version>
     </dependency>
 
     <dependency>
       <groupId>org.cyclops.integratednbt</groupId>
       <artifactId>integratednbt-26.3-neoforge</artifactId>
-      <version>1.6.1-91</version>
+      <version>1.6.1-93</version>
     </dependency>
 
     <!--><dependency>
