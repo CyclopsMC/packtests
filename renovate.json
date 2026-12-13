@@ -114,7 +114,7 @@
       "matchPackageNames": ["com.refinedmods.refinedstorage:refinedstorage-neoforge"],
       "matchFileNames": [
         "modpacks/**/26.1*/**/pom.xml",
-        "modpacks/**/26.3*/**/pom.xml"
+        "modpacks/**/26.4*/**/pom.xml"
       ],
       "allowedVersions": "/^3\\./"
     },
@@ -133,8 +133,8 @@
     {
       "matchManagers": ["maven"],
       "matchPackageNames": ["com.github.glitchfiend:TerraBlender-neoforge"],
-      "matchFileNames": ["modpacks/**/26.3*/**/pom.xml"],
-      "allowedVersions": "/^26\\.3[-.]/"
+      "matchFileNames": ["modpacks/**/26.4*/**/pom.xml"],
+      "allowedVersions": "/^26\\.4[-.]/"
     },
     {
       "matchManagers": ["maven"],
@@ -151,11 +151,11 @@
     {
       "matchManagers": ["maven"],
       "matchPackageNames": ["mcjty.theoneprobe:theoneprobe"],
-      "matchFileNames": ["modpacks/**/26.3*/**/pom.xml"],
-      "allowedVersions": "/^26\\.3_/"
+      "matchFileNames": ["modpacks/**/26.4*/**/pom.xml"],
+      "allowedVersions": "/^26\\.4_/"
     },
     {
-      "description": "Architectury majors map to MC versions: 13 -> 1.21.1, 20 -> 26.1.2, 22 -> 26.3",
+      "description": "Architectury majors map to MC versions: 13 -> 1.21.1, 20 -> 26.1.2, 23 -> 26.4",
       "matchManagers": ["maven"],
       "matchPackageNames": ["dev.architectury:architectury-neoforge"],
       "matchFileNames": ["modpacks/**/1.21.1/**/pom.xml"],
@@ -170,8 +170,8 @@
     {
       "matchManagers": ["maven"],
       "matchPackageNames": ["dev.architectury:architectury-neoforge"],
-      "matchFileNames": ["modpacks/**/26.3*/**/pom.xml"],
-      "allowedVersions": "/^22\\./"
+      "matchFileNames": ["modpacks/**/26.4*/**/pom.xml"],
+      "allowedVersions": "/^23\\./"
     },
     {
       "description": "Curios versions end with +<mc version>",
@@ -189,8 +189,8 @@
     {
       "matchManagers": ["maven"],
       "matchPackageNames": ["top.theillusivec4.curios:curios-neoforge"],
-      "matchFileNames": ["modpacks/**/26.3*/**/pom.xml"],
-      "allowedVersions": "/\\+26\\.3(\\.\\d+)?$/"
+      "matchFileNames": ["modpacks/**/26.4*/**/pom.xml"],
+      "allowedVersions": "/\\+26\\.4(\\.\\d+)?$/"
     }
   ],
   "github-actions": {

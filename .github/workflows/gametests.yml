@@ -21,7 +21,7 @@ jobs:
         mc:
           - 1.21.1
           - 26.1.2
-          - 26.3
+          - 26.4
         loader:
           - neoforge
           - forge
@@ -34,8 +34,8 @@ jobs:
           - mc: 26.1.2
             # mc-runtime-test's 26.1 runner only finds tests near the player, so it finds none.
             client-gametests: 'false'
-          - mc: 26.3
-            # mc-runtime-test's 26.3 runner finds no tests either.
+          - mc: 26.4
+            # mc-runtime-test's 26.4 runner finds no tests either.
             client-gametests: 'false'
           - mc: 1.21.1
             loader: fabric
@@ -45,10 +45,10 @@ jobs:
             loader: fabric
             fabric-api: 0.146.1 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
             fabric-gametest-api: 4.0.13+00a1fba64c # https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/
-          - mc: 26.3
+          - mc: 26.4
             loader: fabric
-            fabric-api: 0.161.0 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
-            fabric-gametest-api: 4.0.32+3434d6d95d # https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/
+            fabric-api: 0.169.3+26.4 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
+            fabric-gametest-api: 4.0.53+24b2efa972 # https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/
         exclude:
           - modpack: cyclops-id # ID does not exist for Forge
             loader: forge
@@ -93,7 +93,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: 'Remove game test datapacks'
         # They define Integrated Crafting recipes, and Integrated Crafting only exists on NeoForge.
-        # Older versions skipped the unknown recipe type, but 26.3 fails registry loading over it.
+        # Older versions skipped the unknown recipe type, but 26.3+ fails registry loading over it.
         if: matrix.loader != 'neoforge'
         run: rm -rf run/world/datapacks
       - name: 'Resolve latest loader version'
