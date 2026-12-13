@@ -120,7 +120,7 @@ jobs:
         # Forge on 26.x hangs waiting for the player to load.
         if: matrix.env == 'client' && matrix.runtime-client != 'false' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
         timeout-minutes: 10
-        uses: headlesshq/mc-runtime-test@5.0.0
+        uses: headlesshq/mc-runtime-test@5.1.0
         env:
           CYCLOPSMC_ENABLEDGAMETESTSGLOBAL: true
         with:
