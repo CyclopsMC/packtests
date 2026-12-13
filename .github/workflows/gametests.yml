@@ -37,6 +37,8 @@ jobs:
           - mc: 26.4
             # mc-runtime-test's 26.4 runner finds no tests either.
             client-gametests: 'false'
+            # mc-runtime-test has no 26.4 release yet (headlesshq/mc-runtime-test-mod lacks a 26.4-latest tag).
+            runtime-client: 'false'
           - mc: 1.21.1
             loader: fabric
             fabric-api: 0.116.7 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
@@ -112,11 +114,11 @@ jobs:
           key: hmc-v2-${{ runner.os }}-${{ matrix.mc }}-${{ matrix.loader }}-${{ steps.loader.outputs.version }}
       - name: 'Update apt package index'
         # mc-runtime-test 5.0.0 runs apt-get install on the image's stale index (404s). Remove once a release includes headlesshq/mc-runtime-test#180.
-        if: matrix.env == 'client' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
+        if: matrix.env == 'client' && matrix.runtime-client != 'false' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
         run: sudo DEBIAN_FRONTEND=noninteractive apt-get update -y
       - name: 'Test in runtime client'
         # Forge on 26.x hangs waiting for the player to load.
-        if: matrix.env == 'client' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
+        if: matrix.env == 'client' && matrix.runtime-client != 'false' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
         timeout-minutes: 10
         uses: headlesshq/mc-runtime-test@5.0.0
         env:
@@ -132,7 +134,7 @@ jobs:
           cache-mc: false
       - name: 'Check runtime client for error screens'
         # mc-runtime-test exits with code 0 when an error screen (e.g. mod loading warnings) aborts the run.
-        if: always() && matrix.env == 'client' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
+        if: always() && matrix.env == 'client' && matrix.runtime-client != 'false' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
         run: |
           if [ ! -f run/logs/latest.log ]; then
             echo "::error::Runtime client log run/logs/latest.log not found."
