@@ -124,7 +124,7 @@
     <dependency>
       <groupId>org.cyclops.evilcraft</groupId>
       <artifactId>evilcraft-26.4-neoforge</artifactId>
-      <version>1.2.98-1256</version>
+      <version>1.2.98-1264</version>
     </dependency>
 
     <!--<dependency>
