@@ -8,76 +8,76 @@
 
   <groupId>org.cyclops.packs</groupId>
   <artifactId>cyclops-all-deps-neoforge</artifactId>
-  <version>26.3</version>
+  <version>26.4</version>
   <packaging>pom</packaging>
 
   <dependencies>
     <dependency>
       <groupId>org.cyclops.cyclopscore</groupId>
-      <artifactId>cyclopscore-26.3-neoforge</artifactId>
-      <version>1.30.0-1260</version>
+      <artifactId>cyclopscore-26.4-neoforge</artifactId>
+      <version>1.30.0-1277</version>
     </dependency>
 
     <dependency>
       <groupId>org.cyclops.flopper</groupId>
-      <artifactId>flopper-26.3-neoforge</artifactId>
-      <version>1.1.9-274</version>
+      <artifactId>flopper-26.4-neoforge</artifactId>
+      <version>1.1.9-277</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.structuredcrafting</groupId>
-      <artifactId>structuredcrafting-26.3-neoforge</artifactId>
-      <version>0.2.14-248</version>
+      <artifactId>structuredcrafting-26.4-neoforge</artifactId>
+      <version>0.2.14-251</version>
     </dependency>
 
     <dependency>
       <groupId>org.cyclops.commoncapabilities</groupId>
-      <artifactId>commoncapabilities-26.3-neoforge</artifactId>
-      <version>2.11.8-404</version>
+      <artifactId>commoncapabilities-26.4-neoforge</artifactId>
+      <version>2.11.8-407</version>
     </dependency>
   
     <dependency>
       <groupId>org.cyclops.capabilityproxy</groupId>
-      <artifactId>capabilityproxy-26.3-neoforge</artifactId>
-      <version>2.2.3-247</version>
+      <artifactId>capabilityproxy-26.4-neoforge</artifactId>
+      <version>2.2.3-250</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.everlastingabilities</groupId>
-      <artifactId>everlastingabilities-26.3-neoforge</artifactId>
-      <version>2.5.10-427</version>
+      <artifactId>everlastingabilities-26.4-neoforge</artifactId>
+      <version>2.5.10-430</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.energeticsheep</groupId>
-      <artifactId>energeticsheep-26.3-neoforge</artifactId>
-      <version>1.2.0-284</version>
+      <artifactId>energeticsheep-26.4-neoforge</artifactId>
+      <version>1.2.0-289</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.colossalchests2</groupId>
-      <artifactId>colossalchests2-26.3-neoforge</artifactId>
-      <version>1.0.0-88</version>
+      <artifactId>colossalchests2-26.4-neoforge</artifactId>
+      <version>1.0.0-91</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.iconexporter</groupId>
-      <artifactId>iconexporter-26.3-neoforge</artifactId>
-      <version>1.4.2-238</version>
+      <artifactId>iconexporter-26.4-neoforge</artifactId>
+      <version>1.4.2-241</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integrateddynamics</groupId>
-      <artifactId>integrateddynamics-26.3-neoforge</artifactId>
-      <version>1.33.4-2454</version>
+      <artifactId>integrateddynamics-26.4-neoforge</artifactId>
+      <version>1.33.4-2480</version>
     </dependency>
     
     <!-- Integrated Dynamics deps: start -->
     
     <dependency>
       <groupId>mezz.jei</groupId>
-      <artifactId>jei-26.3-neoforge</artifactId>
-      <version>31.25.0.136</version>
+      <artifactId>jei-26.4-neoforge</artifactId>
+      <version>32.3.0.7</version>
       <!-- Its own modules are already shaded and are not mods themselves. Other deps (e.g. mezz_config) are needed. -->
       <exclusions>
         <exclusion>
@@ -87,19 +87,18 @@
       </exclusions>
     </dependency>
     
-    <!-- No 26.3 build yet, latest is 26.2_neo-15.0.1-2
+    <!-- No 26.4 build yet, latest is 26.3_neo-16.0.2-3
     <dependency>
       <groupId>mcjty.theoneprobe</groupId>
       <artifactId>theoneprobe</artifactId>
-      <version>26.2_neo-15.0.1-2</version>
+      <version>26.3_neo-16.0.2-3</version>
     </dependency>-->
     
-    <!-- Crashes on NeoForge 26.3.0.20-beta+ (still uses the removed DataPackRegistryEvent$NewRegistry), latest is 26.3-26.3.0.0.7
     <dependency>
       <groupId>com.github.glitchfiend</groupId>
       <artifactId>TerraBlender-neoforge</artifactId>
-      <version>26.3-26.3.0.0.0</version>
-    </dependency>-->
+      <version>26.4-26.3.0.0.10</version>
+    </dependency>
 
     <!--<dependency> While we have support, the gametest "evilcraft:gametestsbloodinfuser_testbloodinfuseremptyfluidcontainercreativeblooddrop" fails for some reason when architectury is present. They are probably breaking things...
       <groupId>me.shedaniel</groupId>
@@ -134,7 +133,7 @@
     <dependency>
       <groupId>curse.maven</groupId>
       <artifactId>jade-324717</artifactId>
-      <version>8892782</version>
+      <version>10154219</version>
     </dependency>
 
     <!--><dependency>
@@ -147,30 +146,29 @@
     
     <dependency>
       <groupId>org.cyclops.integratedtunnels</groupId>
-      <artifactId>integratedtunnels-26.3-neoforge</artifactId>
-      <version>1.9.6-836</version>
+      <artifactId>integratedtunnels-26.4-neoforge</artifactId>
+      <version>1.9.6-844</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedcrafting</groupId>
-      <artifactId>integratedcrafting-26.3-neoforge</artifactId>
-      <version>1.4.7-900</version>
+      <artifactId>integratedcrafting-26.4-neoforge</artifactId>
+      <version>1.4.7-911</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedterminals</groupId>
-      <artifactId>integratedterminals-26.3-neoforge</artifactId>
-      <version>1.7.0-1126</version>
+      <artifactId>integratedterminals-26.4-neoforge</artifactId>
+      <version>1.7.0-1145</version>
     </dependency>
     
     <!-- Integrated Terminals deps: start -->
     
-    <!-- No 26.3 build yet, latest is 16.0.0+26.2
     <dependency>
       <groupId>top.theillusivec4.curios</groupId>
       <artifactId>curios-neoforge</artifactId>
-      <version>16.0.0+26.2</version>
-    </dependency>-->
+      <version>18.0.0-beta+26.4</version>
+    </dependency>
 
     <!--><dependency>
       <groupId>dev.emi</groupId>
@@ -182,25 +180,25 @@
     
     <dependency>
       <groupId>org.cyclops.integratedscripting</groupId>
-      <artifactId>integratedscripting-26.3-neoforge</artifactId>
-      <version>1.0.22-746</version>
+      <artifactId>integratedscripting-26.4-neoforge</artifactId>
+      <version>1.0.22-751</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedrest</groupId>
-      <artifactId>integratedrest-26.3-neoforge</artifactId>
-      <version>1.1.15-224</version>
+      <artifactId>integratedrest-26.4-neoforge</artifactId>
+      <version>1.1.15-229</version>
     </dependency>
 
     <dependency>
       <groupId>org.cyclops.integratednbt</groupId>
-      <artifactId>integratednbt-26.3-neoforge</artifactId>
-      <version>1.6.1-93</version>
+      <artifactId>integratednbt-26.4-neoforge</artifactId>
+      <version>1.6.1-100</version>
     </dependency>
     
     <!--><dependency>
       <groupId>org.cyclops.integratedmekanism</groupId>
-      <artifactId>integratedmekanism-26.3-neoforge</artifactId>
+      <artifactId>integratedmekanism-26.4-neoforge</artifactId>
       <version>1.0.4-102</version>
     </dependency>
     
@@ -215,8 +213,8 @@
     
     <dependency>
       <groupId>org.cyclops.evilcraft</groupId>
-      <artifactId>evilcraft-26.3-neoforge</artifactId>
-      <version>1.2.98-1243</version>
+      <artifactId>evilcraft-26.4-neoforge</artifactId>
+      <version>1.2.98-1264</version>
     </dependency>
     
     <!-- Evilcraft deps: start -->
