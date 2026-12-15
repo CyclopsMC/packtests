@@ -77,7 +77,7 @@
     <dependency>
       <groupId>mezz.jei</groupId>
       <artifactId>jei-26.4-neoforge</artifactId>
-      <version>32.3.0.7</version>
+      <version>32.4.0.8</version>
       <!-- Its own modules are already shaded and are not mods themselves. Other deps (e.g. mezz_config) are needed. -->
       <exclusions>
         <exclusion>
