@@ -164,4 +164,13 @@
     </server>
   </servers>
 
+  <mirrors>
+    <!-- Maven Central rate-limits GitHub Actions runners, so fetch everything it hosts from Google's mirror of it. -->
+    <mirror>
+      <id>google-maven-central</id>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+
 </settings>
