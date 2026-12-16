@@ -210,6 +210,9 @@ jobs:
         env:
           GITHUB_USER: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 'Remove game test datapacks'
+        # They need Integrated Crafting, which the boot without mods below lacks.
+        run: rm -rf run/world/datapacks
       - name: 'Setup HeadlessMC'
         # Boots the server once without mods, after which the test script reuses this HeadlessMC setup.
         uses: headlesshq/mc-server-test@2.0.0
