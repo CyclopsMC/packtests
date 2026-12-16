@@ -23,7 +23,8 @@ for jar in $(python3 .github/scripts/minimal-pack.py list "$pom"); do
     reason=$(tail -n1 run/assemble.log)
   elif ! timeout 600 java -jar headlessmc.jar server launch -eula mc-server-test; then
     result=failed
-    cat run/crash-reports/*.txt 2>/dev/null
+    # Crash reports lack a trailing newline, which would hide the ::error command below.
+    cat run/crash-reports/*.txt 2>/dev/null && echo
     reason=$(cat run/crash-reports/*.txt 2>/dev/null | grep -m1 -E '^[a-zA-Z.$]+(Exception|Error)')
   fi
   if [ "$result" != passed ]; then

@@ -62,7 +62,11 @@ def index_pack(pack_dir):
             for mods_toml in read_mods_tomls(jar):
                 for mod in mods_toml.get('mods', []):
                     providers.setdefault(mod['modId'], jar_path)
-                for mod_id, mod_dependencies in mods_toml.get('dependencies', {}).items():
+                mods_dependencies = mods_toml.get('dependencies', {})
+                if not isinstance(mods_dependencies, dict):
+                    # FML only reads dependencies.<modId>, so it ignores a plain [[dependencies]] list.
+                    continue
+                for mod_id, mod_dependencies in mods_dependencies.items():
                     dependencies.setdefault(mod_id, set()).update(
                         d['modId'] for d in mod_dependencies if 'modId' in d and is_required(d))
     return providers, dependencies
