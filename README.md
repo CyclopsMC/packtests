@@ -34,9 +34,8 @@ Additionally, [game tests](https://minecraft.wiki/w/GameTest) are executed.
 On NeoForge, each Cyclops mod of `cyclops-all-deps` is also started in a server on its own,
 together with only the mods it declares as required dependencies (`.github/scripts/minimal-pack.py`).
 This catches mods that use other mods without declaring them as required.
-These servers also load all game test classes.
-On 1.21.1, NeoForge 21.1 does the same in every development environment, including those of addon developers.
-On later versions, CyclopsCore only loads the game tests of mods whose game tests are enabled, so there this is stricter than what addon developers get.
+On 1.21.1, these servers also load all game test classes, because NeoForge 21.1 does so in every development environment, including those of addon developers.
+Later versions don't do this: there, CyclopsCore only loads the game tests of mods whose game tests are enabled.
 
 ### Caching
 
