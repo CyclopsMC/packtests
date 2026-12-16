@@ -169,8 +169,6 @@ jobs:
           path: run/mods
   minimal:
     name: Minimal packs
-    # Starts each Cyclops mod with only its required dependencies,
-    # to catch dependencies that are used but not declared as required.
     strategy:
       fail-fast: false
       matrix:
@@ -180,8 +178,6 @@ jobs:
           - 26.4
         include:
           - mc: 1.21.1
-            # NeoForge 21.1 loads all @GameTestHolder classes in dev environments (also those of addon developers), so do the same.
-            # On 26.x, CyclopsCore only loads game test classes of mods whose game tests are enabled.
             load-gametests: true
     runs-on: ubuntu-latest
     env:
@@ -211,10 +207,8 @@ jobs:
           GITHUB_USER: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: 'Remove game test datapacks'
-        # They need Integrated Crafting, which the boot without mods below lacks.
         run: rm -rf run/world/datapacks
       - name: 'Setup HeadlessMC'
-        # Boots the server once without mods, after which the test script reuses this HeadlessMC setup.
         uses: headlesshq/mc-server-test@2.0.0
         with:
           java: 25
