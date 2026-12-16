@@ -1,0 +1,36 @@
+#!/bin/bash
+# Starts a server per Cyclops mod in a pack, with only that mod and its required dependencies.
+# Expects a HeadlessMC server named mc-server-test in run/, and HMC_FILES_LOCATION to be set.
+# Usage: test-minimal-packs.sh <pom.xml> <pack-dir>
+set -u
+pom=$1
+pack=$2
+failed=0
+
+echo "### Minimal packs ($pom)" >> "$GITHUB_STEP_SUMMARY"
+echo "| Mod | Result | Mods |" >> "$GITHUB_STEP_SUMMARY"
+echo "| --- | --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+for jar in $(python3 .github/scripts/minimal-pack.py list "$pom"); do
+  echo "::group::$jar"
+  rm -rf run/mods run/world run/logs run/crash-reports
+  result=passed
+  reason=
+  mods=$(python3 .github/scripts/minimal-pack.py assemble "$pack" "$jar" run/mods 2>run/assemble.log)
+  assembled=$?
+  cat run/assemble.log >&2
+  if [ $assembled -ne 0 ]; then
+    result='failed to assemble'
+    reason=$(tail -n1 run/assemble.log)
+  elif ! timeout 600 java -jar headlessmc.jar server launch -eula mc-server-test; then
+    result=failed
+    cat run/crash-reports/*.txt 2>/dev/null
+    reason=$(cat run/crash-reports/*.txt 2>/dev/null | grep -m1 -E '^[a-zA-Z.$]+(Exception|Error)')
+  fi
+  if [ "$result" != passed ]; then
+    failed=1
+    echo "::error title=Minimal pack of $jar $result::${reason:-See the log of this step.}"
+  fi
+  echo "| $jar | $result | ${mods//$'\n'/, } |" >> "$GITHUB_STEP_SUMMARY"
+  echo "::endgroup::"
+done
+exit $failed

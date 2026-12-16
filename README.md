@@ -31,6 +31,11 @@ and are excluded from automatic dependency updates.
 All packs are started in both a client and server environment, using the [mc-runtime-test](https://github.com/headlesshq/mc-runtime-test) and [mc-server-test](https://github.com/headlesshq/mc-server-test) GitHub actions.
 Additionally, [game tests](https://minecraft.wiki/w/GameTest) are executed.
 
+On NeoForge, each Cyclops mod of `cyclops-all-deps` is also started in a server on its own,
+together with only the mods it declares as required dependencies (`.github/scripts/minimal-pack.py`).
+This catches mods that use other mods without declaring them as required.
+For 1.21.1, all game test classes are loaded in these servers, like NeoForge does in the development environments of addon developers.
+
 ### Caching
 
 Mod jars are cached per modpack `pom.xml` hash.

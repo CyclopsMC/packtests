@@ -167,3 +167,64 @@ jobs:
         with:
           name: ${{ matrix.modpack }}-${{ matrix.mc }}-${{ matrix.loader }}-mods
           path: run/mods
+  minimal:
+    name: Minimal packs
+    # Starts each Cyclops mod with only its required dependencies,
+    # to catch dependencies that are used but not declared as required.
+    strategy:
+      fail-fast: false
+      matrix:
+        mc:
+          - 1.21.1
+          - 26.1.2
+          - 26.4
+        include:
+          - mc: 1.21.1
+            # NeoForge 21.1 loads all @GameTestHolder classes in dev environments (also those of addon developers), so do the same.
+            # On 26.x, CyclopsCore only loads game test classes of mods whose game tests are enabled.
+            load-gametests: true
+    runs-on: ubuntu-latest
+    env:
+      POM: modpacks/cyclops-all-deps/${{ matrix.mc }}/neoforge/pom.xml
+    steps:
+      - name: 'Checkout'
+        uses: actions/checkout@v7
+      - name: 'Setup Java'
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'microsoft'
+          java-version: 25
+      - name: 'Load modpack from cache'
+        id: cache-mods
+        uses: actions/cache@v6
+        with:
+          path: pack
+          key: minimal-mods-${{ matrix.mc }}-${{ hashFiles(env.POM) }}
+      - name: 'Fetch modpack'
+        if: steps.cache-mods.outputs.cache-hit != 'true'
+        uses: nick-fields/retry@v4 # Retry, as some maven repos can be finicky
+        with:
+          timeout_minutes: 5
+          max_attempts: 3
+          command: ./fetch.sh ${{ env.POM }} $(pwd)/pack
+        env:
+          GITHUB_USER: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 'Setup HeadlessMC'
+        run: |
+          curl -fsSL -o headlessmc.jar https://github.com/headlesshq/headlessmc/releases/download/3.0.0-RC7/headlessmc.jar
+          mkdir -p HeadlessMC
+          cat > HeadlessMC/config.properties <<EOF
+          hmc.java.versions=$JAVA_HOME
+          hmc.files.mc=$HOME/.minecraft
+          hmc.jline.enabled=false
+          hmc.launcher.crash-report-watcher=true
+          hmc.test.server=true
+          EOF
+          echo "HMC_FILES_LOCATION=$PWD/HeadlessMC" >> "$GITHUB_ENV"
+          HMC_FILES_LOCATION=$PWD/HeadlessMC java -jar headlessmc.jar server add --force --name mc-server-test --dir run neoforge ${{ matrix.mc }}
+      - name: 'Test minimal packs'
+        timeout-minutes: 60
+        env:
+          CYCLOPSMC_ENABLEDGAMETESTSGLOBAL: ${{ matrix.load-gametests || false }}
+        run: .github/scripts/test-minimal-packs.sh ${{ env.POM }} pack
