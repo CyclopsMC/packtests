@@ -176,9 +176,6 @@ jobs:
           - 1.21.1
           - 26.1.2
           - 26.4
-        include:
-          - mc: 1.21.1
-            load-gametests: true
     runs-on: ubuntu-latest
     env:
       POM: modpacks/cyclops-all-deps/${{ matrix.mc }}/neoforge/pom.xml
@@ -218,5 +215,5 @@ jobs:
       - name: 'Test minimal packs'
         timeout-minutes: 60
         env:
-          CYCLOPSMC_ENABLEDGAMETESTSGLOBAL: ${{ matrix.load-gametests || false }}
+          CYCLOPSMC_ENABLEDGAMETESTSGLOBAL: true
         run: .github/scripts/test-minimal-packs.sh ${{ env.POM }} pack
