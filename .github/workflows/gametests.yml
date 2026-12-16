@@ -167,3 +167,56 @@ jobs:
         with:
           name: ${{ matrix.modpack }}-${{ matrix.mc }}-${{ matrix.loader }}-mods
           path: run/mods
+  minimal:
+    name: Minimal packs
+    strategy:
+      fail-fast: false
+      matrix:
+        mc:
+          - 1.21.1
+          - 26.1.2
+          - 26.4
+        include:
+          - mc: 1.21.1
+            load-gametests: true
+    runs-on: ubuntu-latest
+    env:
+      POM: modpacks/cyclops-all-deps/${{ matrix.mc }}/neoforge/pom.xml
+    steps:
+      - name: 'Checkout'
+        uses: actions/checkout@v7
+      - name: 'Setup Java'
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'microsoft'
+          java-version: 25
+      - name: 'Load modpack from cache'
+        id: cache-mods
+        uses: actions/cache@v6
+        with:
+          path: pack
+          key: minimal-mods-${{ matrix.mc }}-${{ hashFiles(env.POM) }}
+      - name: 'Fetch modpack'
+        if: steps.cache-mods.outputs.cache-hit != 'true'
+        uses: nick-fields/retry@v4 # Retry, as some maven repos can be finicky
+        with:
+          timeout_minutes: 5
+          max_attempts: 3
+          command: ./fetch.sh ${{ env.POM }} $(pwd)/pack
+        env:
+          GITHUB_USER: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 'Remove game test datapacks'
+        run: rm -rf run/world/datapacks
+      - name: 'Setup HeadlessMC'
+        uses: headlesshq/mc-server-test@2.0.0
+        with:
+          java: 25
+          mc: ${{ matrix.mc }}
+          modloader: neoforge
+          cache-mc: false
+      - name: 'Test minimal packs'
+        timeout-minutes: 60
+        env:
+          CYCLOPSMC_ENABLEDGAMETESTSGLOBAL: ${{ matrix.load-gametests || false }}
+        run: .github/scripts/test-minimal-packs.sh ${{ env.POM }} pack

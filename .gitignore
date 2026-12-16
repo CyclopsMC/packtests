@@ -1,2 +1,5 @@
 # Ignore mac-specific file(s)
 .DS_Store
+
+# Python bytecode
+__pycache__/
