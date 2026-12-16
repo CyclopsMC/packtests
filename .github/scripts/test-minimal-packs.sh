@@ -1,6 +1,6 @@
 #!/bin/bash
 # Starts a server per Cyclops mod in a pack, with only that mod and its required dependencies.
-# Expects a HeadlessMC server named mc-server-test in run/, and HMC_FILES_LOCATION to be set.
+# Expects the HeadlessMC setup of the mc-server-test action, with a server named mc-server-test in run/.
 # Usage: test-minimal-packs.sh <pom.xml> <pack-dir>
 set -u
 pom=$1
