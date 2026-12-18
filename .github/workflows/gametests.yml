@@ -21,7 +21,7 @@ jobs:
         mc:
           - 1.21.1
           - 26.1.2
-          - 26.4
+          - 26.4.1
         loader:
           - neoforge
           - forge
@@ -34,10 +34,10 @@ jobs:
           - mc: 26.1.2
             # mc-runtime-test's 26.1 runner only finds tests near the player, so it finds none.
             client-gametests: 'false'
-          - mc: 26.4
-            # mc-runtime-test's 26.4 runner finds no tests either.
+          - mc: 26.4.1
+            # mc-runtime-test's 26.4.1 runner finds no tests either.
             client-gametests: 'false'
-            # mc-runtime-test has no 26.4 release yet (headlesshq/mc-runtime-test-mod lacks a 26.4-latest tag).
+            # mc-runtime-test has no 26.4.1 release yet (headlesshq/mc-runtime-test-mod lacks a 26.4.1-latest tag).
             runtime-client: 'false'
           - mc: 1.21.1
             loader: fabric
@@ -47,10 +47,10 @@ jobs:
             loader: fabric
             fabric-api: 0.146.1 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
             fabric-gametest-api: 4.0.13+00a1fba64c # https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/
-          - mc: 26.4
+          - mc: 26.4.1
             loader: fabric
-            fabric-api: 0.169.3 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
-            fabric-gametest-api: 4.0.53+24b2efa972 # https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/
+            fabric-api: 0.170.0 # https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/all?page=1&pageSize=20&showAlphaFiles=show
+            fabric-gametest-api: 4.0.56+d014d2f6ed # https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/
         exclude:
           - modpack: cyclops-id # ID does not exist for Forge
             loader: forge
@@ -112,10 +112,6 @@ jobs:
         with:
           path: ~/.minecraft
           key: hmc-v2-${{ runner.os }}-${{ matrix.mc }}-${{ matrix.loader }}-${{ steps.loader.outputs.version }}
-      - name: 'Update apt package index'
-        # mc-runtime-test 5.0.0 runs apt-get install on the image's stale index (404s). Remove once a release includes headlesshq/mc-runtime-test#180.
-        if: matrix.env == 'client' && matrix.runtime-client != 'false' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
-        run: sudo DEBIAN_FRONTEND=noninteractive apt-get update -y
       - name: 'Test in runtime client'
         # Forge on 26.x hangs waiting for the player to load.
         if: matrix.env == 'client' && matrix.runtime-client != 'false' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
@@ -175,7 +171,7 @@ jobs:
         mc:
           - 1.21.1
           - 26.1.2
-          - 26.4
+          - 26.4.1
         include:
           - mc: 1.21.1
             load-gametests: true

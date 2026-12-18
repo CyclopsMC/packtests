@@ -8,67 +8,67 @@
 
   <groupId>org.cyclops.packs</groupId>
   <artifactId>cyclops-id-neoforge</artifactId>
-  <version>26.4</version>
+  <version>26.4.1</version>
   <packaging>pom</packaging>
 
   <dependencies>
     <dependency>
       <groupId>org.cyclops.cyclopscore</groupId>
-      <artifactId>cyclopscore-26.4-neoforge</artifactId>
-      <version>1.30.0-1302</version>
+      <artifactId>cyclopscore-26.4.1-neoforge</artifactId>
+      <version>1.30.0-1310</version>
     </dependency>
 
     <dependency>
       <groupId>org.cyclops.commoncapabilities</groupId>
-      <artifactId>commoncapabilities-26.4-neoforge</artifactId>
-      <version>2.11.8-410</version>
+      <artifactId>commoncapabilities-26.4.1-neoforge</artifactId>
+      <version>2.11.8-421</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integrateddynamics</groupId>
-      <artifactId>integrateddynamics-26.4-neoforge</artifactId>
-      <version>1.33.4-2515</version>
+      <artifactId>integrateddynamics-26.4.1-neoforge</artifactId>
+      <version>1.33.4-2547</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedtunnels</groupId>
-      <artifactId>integratedtunnels-26.4-neoforge</artifactId>
-      <version>1.9.6-868</version>
+      <artifactId>integratedtunnels-26.4.1-neoforge</artifactId>
+      <version>1.9.6-884</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedcrafting</groupId>
-      <artifactId>integratedcrafting-26.4-neoforge</artifactId>
-      <version>1.4.7-936</version>
+      <artifactId>integratedcrafting-26.4.1-neoforge</artifactId>
+      <version>1.4.7-949</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedterminals</groupId>
-      <artifactId>integratedterminals-26.4-neoforge</artifactId>
-      <version>1.7.0-1158</version>
+      <artifactId>integratedterminals-26.4.1-neoforge</artifactId>
+      <version>1.7.0-1167</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedscripting</groupId>
-      <artifactId>integratedscripting-26.4-neoforge</artifactId>
-      <version>1.0.22-754</version>
+      <artifactId>integratedscripting-26.4.1-neoforge</artifactId>
+      <version>1.0.22-757</version>
     </dependency>
     
     <dependency>
       <groupId>org.cyclops.integratedrest</groupId>
-      <artifactId>integratedrest-26.4-neoforge</artifactId>
-      <version>1.1.15-237</version>
+      <artifactId>integratedrest-26.4.1-neoforge</artifactId>
+      <version>1.1.15-240</version>
     </dependency>
 
     <dependency>
       <groupId>org.cyclops.integratednbt</groupId>
-      <artifactId>integratednbt-26.4-neoforge</artifactId>
-      <version>1.6.1-103</version>
+      <artifactId>integratednbt-26.4.1-neoforge</artifactId>
+      <version>1.6.1-106</version>
     </dependency>
 
     <!--><dependency>
       <groupId>org.cyclops.integratedmekanism</groupId>
-      <artifactId>integratedmekanism-26.4-neoforge</artifactId>
+      <artifactId>integratedmekanism-26.4.1-neoforge</artifactId>
       <version>1.0.3-89</version>
     </dependency>
     
