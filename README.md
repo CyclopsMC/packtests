@@ -36,6 +36,13 @@ together with only the mods it declares as required dependencies (`.github/scrip
 This catches mods that use other mods without declaring them as required.
 On 1.21.1, these servers also load all game test classes, because NeoForge 21.1 does so in every development environment.
 
+### Test results
+
+Each server job parses its log (`.github/scripts/gametest-results.py`), and annotates every failed game test with its error.
+The `Summary` job combines the results of all jobs in a table on the workflow run page:
+which tests failed in which configurations, which configurations did not complete their game tests, and which jobs failed at which step.
+Failures are marked as new or as also failing in the latest master run.
+
 ### Caching
 
 Mod jars are cached per modpack `pom.xml` hash.
