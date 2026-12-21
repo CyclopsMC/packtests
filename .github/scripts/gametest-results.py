@@ -135,9 +135,13 @@ def load_results(directory):
     return sorted((json.loads(path.read_text()) for path in Path(directory).rglob('*.json')), key=sort_key)
 
 
-def cell(value, limit=300):
+def text(value, limit=300):
     value = value if len(value) <= limit else value[:limit - 1] + '…'
-    return html.escape(value).replace('|', '\\|').replace('\n', '<br>')
+    return html.escape(value).replace('\n', '<br>')
+
+
+def cell(value):
+    return text(value).replace('|', '\\|')
 
 
 def required_failures(result):
@@ -149,11 +153,11 @@ def plural(count, word):
 
 
 def group_configs(results):
-    """Renders configurations as 'mc loader: modpack, modpack', one line per mc and loader."""
+    """Renders configurations as 'mc loader (modpack, modpack)', grouped by mc and loader."""
     groups = {}
     for result in results:
         groups.setdefault(f"{result['mc']} {result['loader']}", []).append(result['modpack'])
-    return '<br>'.join(f"{key}: {', '.join(modpacks)}" for key, modpacks in groups.items())
+    return ' · '.join(f"{key} ({', '.join(modpacks)})" for key, modpacks in groups.items())
 
 
 def compare(test_id, results, baseline):
@@ -201,15 +205,15 @@ def summarize_tests(results, baseline, baseline_url):
                      f'{new} new, {old} also failing on master.')
     if incomplete:
         lines.append(f'⚠️ **{plural(len(incomplete), "configuration")} did not complete** their game tests.')
-    lines.append('')
+    # Separates the headline sentences, as Markdown joins consecutive lines.
+    lines[2:] = [part for line in lines[2:] for part in (line, '')]
 
     if rows:
-        lines += ['### Failed tests', '',
-                  '| Test | Error | Fails in |' + (' Since |' if baseline else ''),
-                  '| --- | --- | --- |' + (' --- |' if baseline else '')]
+        # A list instead of a table, as long test ids would squeeze all other columns.
+        lines += ['### Failed tests', '']
         for (test_id, message), test_results in sorted(rows.items()):
-            lines.append(f'| `{test_id}` | {cell(message)} | {group_configs(test_results)} |'
-                         + (f' {states[test_id]} |' if baseline else ''))
+            state = f' · {states[test_id]}' if states.get(test_id) else ''
+            lines.append(f'- **`{test_id}`**{state}<br>{text(message)}<br>Fails in {group_configs(test_results)}')
         lines.append('')
 
     if incomplete:

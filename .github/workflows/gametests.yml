@@ -233,7 +233,7 @@ jobs:
           CYCLOPSMC_ENABLEDGAMETESTSGLOBAL: ${{ matrix.load-gametests || false }}
         run: .github/scripts/test-minimal-packs.sh ${{ env.POM }} pack
   summary:
-    name: Summary
+    name: Test report
     needs: [build, minimal]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
