@@ -42,6 +42,9 @@ Each server job parses its log (`.github/scripts/gametest-results.py`), and anno
 The `Test report` job combines the results of all jobs in one report on the workflow run page:
 which tests failed in which configurations, which configurations did not complete their game tests, and which jobs failed at which step.
 Failures are marked as new or as also failing in the latest master run.
+The report also lists the loader versions the clients used.
+On pull requests from this repo, the report is also posted as a comment once something fails, and that comment is updated on every later run.
+Other jobs only write a summary when something fails (e.g. the failing mods of the minimal packs), so the report stays near the top of the run page.
 
 ### Caching
 

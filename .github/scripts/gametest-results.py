@@ -6,9 +6,11 @@ Usage:
     Reads the log and crash reports of a server, writes its game test results as JSON,
     and prints GitHub annotations for failed tests.
   gametest-results.py summarize <results-dir> <jobs.json> [--baseline <dir>] [--baseline-url <url>]
+                                [--loader-versions <dir>]
     Prints a Markdown summary of the results of all jobs of a workflow run.
     jobs.json is the response of the "list jobs for a workflow run" API.
     The baseline contains the results of another run (e.g. on master), to mark failures as new.
+    The loader versions are JSON files with the mc, loader, modpack and version of each client job.
 """
 import argparse
 import html
@@ -27,6 +29,8 @@ STARTED = 'For help, type "help"'
 CRASH_CAUSE = re.compile(r'^[a-zA-Z.$]+(Exception|Error)')
 # GitHub shows at most 10 annotations of each type per step.
 MAX_ANNOTATIONS = 10
+# Keeps the report below the size limit of a pull request comment.
+MAX_LISTED_FAILURES = 100
 
 STATUS_LABELS = {
     'passed': '✅ passed',
@@ -124,9 +128,12 @@ def label(result):
     return f"{result['mc']} {result['loader']} {result['modpack']}"
 
 
+def version_key(mc):
+    return tuple(int(part) if part.isdigit() else 0 for part in mc.split('.'))
+
+
 def sort_key(result):
-    version = tuple(int(part) if part.isdigit() else 0 for part in result['mc'].split('.'))
-    return version, result['loader'], result['modpack']
+    return version_key(result['mc']), result['loader'], result['modpack']
 
 
 def load_results(directory):
@@ -211,9 +218,11 @@ def summarize_tests(results, baseline, baseline_url):
     if rows:
         # A list instead of a table, as long test ids would squeeze all other columns.
         lines += ['### Failed tests', '']
-        for (test_id, message), test_results in sorted(rows.items()):
+        for (test_id, message), test_results in sorted(rows.items())[:MAX_LISTED_FAILURES]:
             state = f' · {states[test_id]}' if states.get(test_id) else ''
             lines.append(f'- **`{test_id}`**{state}<br>{text(message)}<br>Fails in {group_configs(test_results)}')
+        if len(rows) > MAX_LISTED_FAILURES:
+            lines.append(f'- … {len(rows) - MAX_LISTED_FAILURES} more, see the logs of the failed jobs.')
         lines.append('')
 
     if incomplete:
@@ -257,11 +266,28 @@ def summarize_jobs(jobs, results):
     return lines
 
 
+def summarize_loader_versions(directory):
+    if not directory or not Path(directory).is_dir():
+        return []
+    versions = {}
+    for path in Path(directory).rglob('*.json'):
+        entry = json.loads(path.read_text())
+        versions.setdefault((entry['mc'], entry['loader']), set()).add(entry['version'])
+    if not versions:
+        return []
+    lines = ['<details><summary>Loader versions of the clients</summary>', '',
+             '| Minecraft | Loader | Version |', '| --- | --- | --- |']
+    for (mc, loader), found in sorted(versions.items(), key=lambda item: (version_key(item[0][0]), item[0][1])):
+        lines.append(f"| {mc} | {loader} | {cell(', '.join(sorted(found)))} |")
+    return lines + ['', '</details>', '']
+
+
 def summarize(args):
     results = load_results(args.results_dir)
     baseline = {label(r): r for r in load_results(args.baseline)}
     jobs = json.loads(Path(args.jobs).read_text()).get('jobs', []) if args.jobs else []
-    print('\n'.join(summarize_tests(results, baseline, args.baseline_url) + summarize_jobs(jobs, results)))
+    print('\n'.join(summarize_tests(results, baseline, args.baseline_url) + summarize_jobs(jobs, results)
+                    + summarize_loader_versions(args.loader_versions)))
 
 
 def main():
@@ -279,6 +305,7 @@ def main():
     summarize_parser.add_argument('jobs', nargs='?')
     summarize_parser.add_argument('--baseline')
     summarize_parser.add_argument('--baseline-url')
+    summarize_parser.add_argument('--loader-versions')
     args = parser.parse_args()
     {'parse': parse, 'summarize': summarize}[args.command](args)
 

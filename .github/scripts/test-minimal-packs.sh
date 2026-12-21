@@ -6,10 +6,9 @@ set -u
 pom=$1
 pack=$2
 failed=0
+passed=0
+failed_rows=
 
-echo "### Minimal packs ($pom)" >> "$GITHUB_STEP_SUMMARY"
-echo "| Mod | Result | Mods |" >> "$GITHUB_STEP_SUMMARY"
-echo "| --- | --- | --- |" >> "$GITHUB_STEP_SUMMARY"
 for jar in $(python3 .github/scripts/minimal-pack.py list "$pom"); do
   echo "::group::$jar"
   rm -rf run/mods run/world run/logs run/crash-reports
@@ -30,8 +29,22 @@ for jar in $(python3 .github/scripts/minimal-pack.py list "$pom"); do
   if [ "$result" != passed ]; then
     failed=1
     echo "::error title=Minimal pack of $jar $result::${reason:-See the log of this step.}"
+    failed_rows+="| $jar | $result | ${mods//$'\n'/, } |"$'\n'
+  else
+    passed=$((passed + 1))
   fi
-  echo "| $jar | $result | ${mods//$'\n'/, } |" >> "$GITHUB_STEP_SUMMARY"
   echo "::endgroup::"
 done
+
+# Only failures get a summary, so the test report stays near the top of the run page.
+if [ $failed -ne 0 ]; then
+  {
+    echo "### Minimal packs ($pom)"
+    echo "| Mod | Result | Mods |"
+    echo "| --- | --- | --- |"
+    printf '%s' "$failed_rows"
+    echo
+    echo "$passed other mods passed."
+  } >> "$GITHUB_STEP_SUMMARY"
+fi
 exit $failed
