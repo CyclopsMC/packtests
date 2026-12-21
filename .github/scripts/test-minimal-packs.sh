@@ -36,7 +36,6 @@ for jar in $(python3 .github/scripts/minimal-pack.py list "$pom"); do
   echo "::endgroup::"
 done
 
-# Only failures get a summary, so the test report stays near the top of the run page.
 if [ $failed -ne 0 ]; then
   {
     echo "### Minimal packs ($pom)"

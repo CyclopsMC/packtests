@@ -108,7 +108,6 @@ jobs:
           mkdir -p loader-version
           jq -n --arg mc ${{ matrix.mc }} --arg loader ${{ matrix.loader }} --arg modpack ${{ matrix.modpack }} --arg version "$version" \
             '{$mc, $loader, $modpack, $version}' > loader-version/${{ matrix.mc }}-${{ matrix.loader }}-${{ matrix.modpack }}.json
-      # Shown in the test report, so it does not need a job summary of its own.
       - name: 'Upload loader version'
         if: matrix.env == 'client'
         uses: actions/upload-artifact@v7
@@ -287,8 +286,6 @@ jobs:
             ${{ steps.baseline.outputs.url && format('--baseline baseline --baseline-url {0}', steps.baseline.outputs.url) || '' }} \
             > report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"
-      # Comments only once something fails, and then keeps that comment up to date, so passing PRs stay quiet.
-      # Pull requests from forks get a read-only token, so they only get the report on the run page.
       - name: 'Comment on the pull request'
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         continue-on-error: true
