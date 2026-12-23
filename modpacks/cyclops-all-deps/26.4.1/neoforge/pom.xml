@@ -74,26 +74,24 @@
     
     <!-- Integrated Dynamics deps: start -->
     
-    <!-- No 26.4.1 build yet, latest is 32.5.0.14 which only accepts Minecraft [26.4].
-         When restoring: its own modules are already shaded and are not mods themselves. Other deps (e.g. mezz_config) are needed.
     <dependency>
       <groupId>mezz.jei</groupId>
-      <artifactId>jei-26.4-neoforge</artifactId>
-      <version>32.5.0.14</version>
+      <artifactId>jei-26.4.1-neoforge</artifactId>
+      <version>32.5.0.18</version>
+      <!-- Its own modules are already shaded and are not mods themselves. Other deps (e.g. mezz_config) are needed. -->
       <exclusions>
         <exclusion>
           <groupId>mezz.jei</groupId>
           <artifactId>*</artifactId>
         </exclusion>
       </exclusions>
-    </dependency>-->
+    </dependency>
     
-    <!-- No 26.4 build yet, latest is 26.3_neo-16.0.2-3
     <dependency>
       <groupId>mcjty.theoneprobe</groupId>
       <artifactId>theoneprobe</artifactId>
-      <version>26.3_neo-16.0.2-3</version>
-    </dependency>-->
+      <version>26.4_neo-17.0.1-2</version>
+    </dependency>
     
     <dependency>
       <groupId>com.github.glitchfiend</groupId>
@@ -134,7 +132,7 @@
     <dependency>
       <groupId>curse.maven</groupId>
       <artifactId>jade-324717</artifactId>
-      <version>10154219</version>
+      <version>10398159</version>
     </dependency>
 
     <!--><dependency>
