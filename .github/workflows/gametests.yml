@@ -168,6 +168,17 @@ jobs:
           fabric-gametest-api: ${{ matrix.fabric-gametest-api || 'none' }}
           test-file: ${{ matrix.mc-server-test-file || './mc-server-test.json' }}
           cache-mc: false
+      - name: 'Upload server crash reports and logs'
+        if: ${{ failure() && matrix.env == 'server' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: server-crash-${{ matrix.mc }}-${{ matrix.loader }}-${{ matrix.modpack }}
+          path: |
+            run/crash-reports
+            run/logs/latest.log
+            run/logs/debug.log
+          if-no-files-found: ignore
+          overwrite: true
       - name: 'Collect game test results'
         if: ${{ !cancelled() && matrix.env == 'server' && steps.checkout.outcome == 'success' }}
         run: >-
