@@ -75,7 +75,7 @@
     <dependency>
       <groupId>org.cyclops.integratedtunnels</groupId>
       <artifactId>integratedtunnels-26.4.1-neoforge</artifactId>
-      <version>1.9.6-905</version>
+      <version>1.9.6-927</version>
     </dependency>
     
     <dependency>
@@ -87,7 +87,7 @@
     <dependency>
       <groupId>org.cyclops.integratedterminals</groupId>
       <artifactId>integratedterminals-26.4.1-neoforge</artifactId>
-      <version>1.7.0-1178</version>
+      <version>1.7.0-1181</version>
     </dependency>
     
     <dependency>
