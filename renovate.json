@@ -191,6 +191,19 @@
       "matchPackageNames": ["top.theillusivec4.curios:curios-neoforge"],
       "matchFileNames": ["modpacks/**/26.4*/**/pom.xml"],
       "allowedVersions": "/\\+26\\.4(\\.\\d+)?$/"
+    },
+    {
+      "description": "Mekanism versions start with <mc version>-",
+      "matchManagers": ["maven"],
+      "matchPackageNames": ["mekanism:Mekanism"],
+      "matchFileNames": ["modpacks/**/1.21.1/**/pom.xml"],
+      "allowedVersions": "/^1\\.21\\.1-/"
+    },
+    {
+      "matchManagers": ["maven"],
+      "matchPackageNames": ["mekanism:Mekanism"],
+      "matchFileNames": ["modpacks/**/26.4*/**/pom.xml"],
+      "allowedVersions": "/^26\\.4(\\.\\d+)?-/"
     }
   ],
   "github-actions": {
