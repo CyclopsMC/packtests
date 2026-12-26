@@ -136,7 +136,7 @@
     <dependency>
       <groupId>com.refinedmods.refinedstorage</groupId>
       <artifactId>refinedstorage-neoforge</artifactId>
-      <version>3.3.2</version>
+      <version>3.5.0</version>
       <!-- Its transitive deps (jsr305, jspecify) are not mods and trigger a loading warning screen. -->
       <exclusions>
         <exclusion>
