@@ -75,7 +75,7 @@
     <dependency>
       <groupId>org.cyclops.integrateddynamics</groupId>
       <artifactId>integrateddynamics-1.21.1-neoforge</artifactId>
-      <version>1.40.5-2747</version>
+      <version>1.40.6-2755</version>
     </dependency>
     
     <dependency>
@@ -117,7 +117,7 @@
     <dependency>
       <groupId>org.cyclops.integratedstorage</groupId>
       <artifactId>integratedstorage-1.21.1-neoforge</artifactId>
-      <version>1.0.2-352</version>
+      <version>1.0.3-363</version>
     </dependency>
     
     <dependency>
@@ -136,7 +136,7 @@
     <dependency>
       <groupId>org.cyclops.evilcraft</groupId>
       <artifactId>evilcraft-1.21.1-neoforge</artifactId>
-      <version>1.2.104-1304</version>
+      <version>1.2.104-1314</version>
     </dependency>
 
     <dependency>
