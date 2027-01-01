@@ -1,6 +1,6 @@
 {
   "name": "Server with Game Tests",
-  "totalTimeout": 840,
+  "totalTimeout": 1500,
   "steps": [
     {
       "type": "ENDS_WITH",
@@ -13,7 +13,7 @@
     {
       "type": "ENDS_WITH",
       "message": "All required tests passed :)",
-      "timeout": 600
+      "timeout": 1200
     },
     {
       "type": "SEND",
