@@ -123,8 +123,6 @@ jobs:
           path: ~/.minecraft
           key: hmc-v2-${{ runner.os }}-${{ matrix.mc }}-${{ matrix.loader }}-${{ steps.loader.outputs.version }}
       - name: 'Install runtime client system packages'
-        # mc-runtime-test installs these without a timeout, and Ubuntu mirrors sometimes stall mid-download until the client step times out.
-        # The timeout runs inside sudo, as the retry action can't kill root processes. Slow mirrors need up to 4 minutes.
         if: matrix.env == 'client' && matrix.runtime-client != 'false' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
         uses: nick-fields/retry@v4
         with:
@@ -134,7 +132,6 @@ jobs:
             sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 300 bash -c
             'dpkg --configure -a && apt-get update -y && apt-get install -y x11-xserver-utils libgl1-mesa-dri mesa-vulkan-drivers'
       - name: 'Schedule thread dumps for a hanging runtime client'
-        # Fires a minute before the client step times out, so hangs (e.g. after 'Saving worlds') show where they are stuck.
         if: matrix.env == 'client' && matrix.runtime-client != 'false' && !(matrix.loader == 'forge' && matrix.mc != '1.21.1')
         run: |
           mkdir -p thread-dumps
@@ -186,7 +183,6 @@ jobs:
           done
       - name: 'Test in runtime server'
         if: matrix.env == 'server'
-        # Above the game test timeout in mc-server-test.json.
         timeout-minutes: 30
         uses: headlesshq/mc-server-test@2.0.0
         env:
