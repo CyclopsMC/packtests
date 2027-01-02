@@ -136,9 +136,15 @@ jobs:
         run: |
           mkdir -p thread-dumps
           nohup bash -c '
-            sleep 540
-            for pid in $(pgrep -u "$(id -u)" -x java); do
-              "$JAVA_HOME/bin/jcmd" "$pid" Thread.print -l > "thread-dumps/$pid.txt" 2>&1 || kill -QUIT "$pid"
+            sleep 500
+            for i in 1 2 3; do
+              for pid in $(pgrep -u "$(id -u)" -x java); do
+                {
+                  "$JAVA_HOME/bin/jcmd" "$pid" GC.heap_info
+                  "$JAVA_HOME/bin/jcmd" "$pid" Thread.print -l
+                } > "thread-dumps/$pid-$i.txt" 2>&1 || kill -QUIT "$pid"
+              done
+              sleep 20
             done
           ' > /dev/null 2>&1 &
       - name: 'Test in runtime client'
